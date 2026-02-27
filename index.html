@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joshua San Miguel | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1f2937;
+      --card: #f8fafc;
+      --primary: #2563eb;
+      --header-grad: linear-gradient(135deg, #2563eb, #3b82f6);
+      --shadow: 0 10px 25px rgba(37,99,235,0.08);
+    }
+    body.dark {
+  --bg: #0f172a;
+  --text: #e5e7eb;
+  --card: #020617;
+  --primary: #3b82f6;
+  --header-grad: linear-gradient(135deg, #020617, #1e293b);
+  --shadow: 0 10px 25px rgba(0,0,0,0.4);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(59,130,246,0.15), transparent 45%),
+    radial-gradient(800px 400px at 90% 10%, rgba(96,165,250,0.12), transparent 50%),
+    var(--bg);
+}
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(37,99,235,0.12), transparent 40%),
+    radial-gradient(800px 400px at 90% 10%, rgba(59,130,246,0.12), transparent 45%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: all 0.3s ease;
+}
+    header { background: var(--header-grad); color: #ffffff; padding: 80px 20px; text-align: center; position: relative; }
+    header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+    header p { font-size: 1.1rem; opacity: 0.9; }
+    .toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: transform 0.4s ease, background 0.3s ease;
+    }
+    .toggle:hover { transform: rotate(20deg) scale(1.05); }
+    .toggle .icon { transition: transform 0.4s ease, opacity 0.3s ease; }
+    body.dark .toggle .icon { transform: rotate(180deg) scale(1.1); }
+    section { max-width: 1000px; margin: auto; padding: 60px 20px; }
+    h2 { font-size: 1.8rem; margin-bottom: 20px; }
+    .about p { max-width: 700px; }
+    .skills, .projects, .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .card { background: var(--card); padding: 25px; border-radius: 16px; box-shadow: var(--shadow); transition: transform 0.2s ease; }
+    .card:hover { transform: translateY(-4px); }
+    .card h3 { margin-bottom: 10px; }
+    .gallery-item {
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(37,99,235,0.15);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
+  animation: float 6s ease-in-out infinite;
+  backdrop-filter: blur(6px);
+}
+
+body.dark .gallery-item {
+  background: linear-gradient(180deg, rgba(2,6,23,0.9), rgba(15,23,42,0.8));
+  box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+}
+
+.gallery-item:nth-child(2) { animation-delay: 0.6s; }
+.gallery-item:nth-child(3) { animation-delay: 1.2s; }
+.gallery-item:nth-child(4) { animation-delay: 1.8s; }
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.gallery-item:hover {
+  transform: translateY(-10px) scale(1.06);
+  box-shadow: 0 30px 60px rgba(37,99,235,0.35);
+  filter: saturate(1.15);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+
+.gallery-item p {
+  padding: 14px;
+  font-size: 0.9rem;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+.gallery-item:nth-child(2) { animation-delay: 0.6s; }
+.gallery-item:nth-child(3) { animation-delay: 1.2s; }
+.gallery-item:nth-child(4) { animation-delay: 1.8s; }
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+.gallery-item:hover {
+  transform: scale(1.05) translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+
+.gallery-item p {
+  padding: 12px;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+    footer { background: var(--primary); color: #ffffff; text-align: center; padding: 30px 20px; }
+    footer p { opacity: 0.8; }
+    a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.socials a {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.socials a:hover {
+  transform: translateY(-6px) scale(1.08);
+  box-shadow: 0 20px 40px rgba(37,99,235,0.35);
+}
+
+.socials svg {
+  width: 22px;
+  height: 22px;
+  fill: var(--primary);
+}
+
+body.dark .socials a {
+  background: #020617;
+}
+      /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .lightbox.active { display: flex; }
+    .lightbox span {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <button class="toggle" onclick="toggleMode()" aria-label="Toggle dark mode">
+  <span class="icon">🌙</span>
+</button>
+
+  <h1>Joshua San Miguel</h1>
+  <p>📞 Appointment Setter & Customer Sales Representative • 🎬 Entry‑Level Video Editor</p>
+</header>
+
+<section class="about">
+  <h2>About Me</h2>
+  <p>
+    I’m an entry-level video editor who loves turning raw clips into stories that feel alive. Using CapCut as my main editing tool, and AI tools like ChatGPT and Grok for ideas, hooks, and captions, I create edits that are clean, emotional, and made to connect—especially on short-form platforms like Reels, TikTok, and Shorts.
+  </p>
+  <p style="margin-top:14px">
+    I also bring real-world experience from <strong>customer service representative</strong> and <strong>appointment setting</strong>. As a customer service representative, I learned how clear communication, empathy, and problem-solving are used to support customers and build trust. As an appointment setter, I developed strong communication skills, confidence in outreach, and an understanding of how to turn interest into action. These experiences help me approach video editing with a marketing mindset—creating content that doesn’t just look good, but performs.
+  </p>
+</section>
+
+<section>
+  <h2>Why Hire Me</h2>
+  <div class="skills">
+    <div class="card">
+      <h3>🎯 I Edit With Purpose</h3>
+      <p>I don’t just make videos look good—I focus on pacing, hooks, and clarity so content keeps viewers watching and drives action.</p>
+    </div>
+    <div class="card">
+      <h3>📈 Marketing Mindset</h3>
+      <p>My background in customer service and appointment setting helps me understand audience psychology, promotion strategies, and conversion.</p>
+    </div>
+    <div class="card">
+      <h3>⚡ Built for Short-Form</h3>
+      <p>I specialize in Reels, TikTok, and Shorts—fast, engaging edits optimized for retention and scroll-stopping impact.</p>
+    </div>
+    <div class="card">
+      <h3>🛠 Modern Tools</h3>
+      <p>I work efficiently using CapCut alongside AI tools like ChatGPT and Grok to generate ideas, hooks, and captions.</p>
+    </div>
+    <div class="card">
+      <h3>🤝 Easy to Work With</h3>
+      <p>Clear communication, openness to feedback, and reliability—skills sharpened through real client-facing roles.</p>
+    </div>
+    <div class="card">
+      <h3>🚀 Hungry to Grow</h3>
+      <p>As an entry-level editor, I bring high energy, fast learning, and a strong drive to improve with every project.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Skills</h2>
+
+  <div class="skills">
+    <div class="card"><h3>🎥 Video Editing</h3><p>Smooth cuts, strong pacing, and clear storytelling.</p></div>
+    <div class="card"><h3>🛠 Tools</h3><p>CapCut, ChatGPT, Grok</p></div>
+    <div class="card"><h3>🎯 Marketing Awareness</h3><p>Customer support, client communication, and engagement-focused service.</p></div>
+    <div class="card"><h3>📞 Appointment Setting</h3><p>Lead qualification, clear communication, and conversion-focused messaging.</p></div>
+    <div class="card"><h3>🎵 Sound & Music</h3><p>Basic audio cleanup and music syncing.</p></div>
+    <div class="card"><h3>✨ Visual Style</h3><p>Simple effects, clean transitions, and subtitles.</p></div>
+    <div class="card"><h3>💡 Creativity</h3><p>Ideas that grab attention and keep viewers watching.</p></div>
+    <div class="card"><h3>⚡ Adaptability</h3><p>Fast learner, open to feedback, always improving.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Experience & Projects</h2>
+  <div class="projects">
+    <div class="card"><h3>📱 Short-Form Edits</h3><p>Reels, TikTok, and Shorts edited for engagement, retention, and clear hooks.</p></div>
+    <div class="card"><h3>▶️ YouTube Video Edits</h3><p>Clean cuts, subtitles, background music, and simple transitions.</p></div>
+    <div class="card"><h3>🎧 Customer Service Representative</h3><p>Handled customer inquiries, resolved concerns, and provided clear, professional support while maintaining a positive customer experience.</p></div>
+    <div class="card"><h3>📆 Appointment Setting</h3><p>Handled outreach, lead qualification, and scheduling—building confidence, persuasion, and audience-focused messaging.</p></div>
+    <div class="card"><h3>🧪 Practice Projects</h3><p>Personal edits created to improve storytelling, pacing, and visual consistency.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Appointment Setting & Sales Visuals</h2>
+  <div class="gallery">
+    <div class="gallery-item">
+      <img onclick="openLightbox(this.src)" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" alt="Appointment setting workspace">
+      <p>Appointment setting workflow & client outreach</p>
+    </div>
+    <div class="gallery-item">
+      <img onclick="openLightbox(this.src)" src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80" alt="Customer sales representative">
+      <p>Customer sales & relationship-focused communication</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Designs & Visuals</h2>
+  <div class="gallery">
+    
+    <div class="gallery-item">
+      <img onclick="openLightbox(this.src)" src="https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?auto=format&fit=crop&w=800&q=80" alt="AI inspired abstract design">
+      <p>AI-inspired abstract composition</p>
+    </div>
+    <div class="gallery-item">
+      <img onclick="openLightbox(this.src)" src="https://images.unsplash.com/photo-1683009427666-340595e57e43?auto=format&fit=crop&w=800&q=80" alt="AI creative artwork">
+      <p>Creative AI visual used for design practice</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Showreel</h2>
+  <div class="projects">
+    <div class="card" style="text-align:center">
+      <p style="margin-bottom:12px">Main Showreel</p>
+      <div style="border-radius:16px;overflow:hidden">
+        <iframe
+  src="https://www.youtube.com/embed/_L_7TnHmkNk"
+  style="width:100%;height:240px;border:0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowfullscreen>
+</iframe>
+
+      </div>
+      <p style="font-size:0.85rem;opacity:0.7;margin-top:8px">Show Reel</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <p style="margin-bottom:12px">Secondary Reel / Practice Edit</p>
+      <div style="border-radius:16px;overflow:hidden">
+        <iframe
+  src="https://www.youtube.com/embed/ypNfW8TOBAk"
+  style="width:100%;height:240px;border:0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowfullscreen>
+</iframe>
+
+      </div>
+      <p style="font-size:0.85rem;opacity:0.7;margin-top:8px">Second reel or niche edit</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Curriculum Vitae</h2>
+  <div class="card" style="text-align:center">
+    <p style="margin-bottom:16px">Download my CV to learn more about my background, skills, and experience.</p>
+    <a href="cv.pdf" download style="display:inline-block;padding:12px 22px;border-radius:999px;background:var(--primary);color:#fff">⬇ Download CV</a>
+  </div>
+</section>
+
+<section>
+  <h2>Contact</h2>
+  <div class="card" style="text-align:center">
+    <p style="margin-bottom:14px">Let’s connect 👋</p>
+    <div class="socials">
+      <a href="https://wa.me/639284139820" target="_blank" aria-label="WhatsApp">
+        <svg viewBox="0 0 32 32"><path d="M16 2.7c-7.4 0-13.3 5.7-13.3 12.7 0 2.2.6 4.4 1.7 6.3L2 29.3l7.9-2.5c1.9 1 4 1.6 6.1 1.6 7.4 0 13.3-5.7 13.3-12.7S23.4 2.7 16 2.7zm0 22.9c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.7 1.5 1.5-4.5-.3-.4c-1-1.5-1.6-3.2-1.6-5 0-5.4 4.8-9.7 10.7-9.7s10.7 4.3 10.7 9.7-4.8 9.7-10.7 9.7zm5.8-7.2c-.3-.2-1.7-.8-2-1s-.5-.2-.8.2c-.2.3-.9 1-1.1 1.2-.2.2-.4.3-.8.1-.4-.2-1.5-.5-2.8-1.7-1-1-1.7-2.1-1.9-2.4-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.4.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.3.2-.6.2-1.1.1-1.3-.1-.2-.3-.2-.6-.4z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5.5A4.5 4.5 0 1 0 16.5 12 4.5 4.5 0 0 0 12 7.5zm6-1.9a1.1 1.1 0 1 0 1.1 1.1A1.1 1.1 0 0 0 18 5.6z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/joshuasanmiguel1206" target="_blank" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.48 2.48 0 1 0 0 4.96 2.48 2.48 0 0 0 0-4.96zM3 8.98h3.96V21H3zM9.02 8.98H13v1.64h.06a4.35 4.35 0 0 1 3.92-2.15c4.2 0 4.98 2.77 4.98 6.38V21H18V15.2c0-1.38 0-3.15-1.92-3.15s-2.21 1.5-2.21 3.05V21H9.02z"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Joshua San Miguel • joshkii.sanmiguel@gmail.com</p>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span>✕</span>
+  <img id="lightbox-img" src="" alt="Expanded view">
+</div>
+
+<script>
+  function toggleMode() {
+    const icon = document.querySelector('.toggle .icon');
+    document.body.classList.toggle('dark');
+    if (document.body.classList.contains('dark')) {
+      icon.textContent = '☀️';
+    } else {
+      icon.textContent = '🌙';
+    }
+  }
+  function openLightbox(src) {
+    const lb = document.getElementById('lightbox');
+    const img = document.getElementById('lightbox-img');
+    img.src = src;
+    lb.classList.add('active');
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+  }
+</script>
+</body>
+</html>
